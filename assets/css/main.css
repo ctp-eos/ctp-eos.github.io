@@ -293,6 +293,13 @@
         .col-right { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); align-items: start; }
         .status { position: static; }
       }
+      @media (max-width: 1500px) {
+        /* Laptop widths: let the top nav wrap so a long link row + controls
+           never run off the right edge (at 1366px the theme dropdown was
+           cut off). Navs that fit stay on one row — no visual change there. */
+        .topnav { flex-wrap: wrap; }
+        .nav-links { flex-wrap: wrap; }
+      }
       @media (max-width: 720px) {
         .layout { display: flex; flex-direction: column; padding: 10px 0; }
         .col-center { order: 1; width: 100%; }
