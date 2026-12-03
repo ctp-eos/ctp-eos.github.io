@@ -1,89 +1,67 @@
-/* CTPVerse reskin — CTP-EOS docs book in the Nuke template look (CTP-EOS Cynamic).
-   Loaded as mdBook additional-css, so it sits after the stock theme CSS and wins. */
+/* CTPVerse bridge — CTP-EOS docs book wearing the site's themes.
+   Loaded as mdBook additional-css, after themes.css, so it sits after the
+   stock theme CSS and wins.
+
+   How it works: themes.css holds the site's 65 [data-theme] blocks (CSS
+   custom properties only). ctpverse-theme.js sets data-theme on the book's
+   <html> from the site's saved theme (localStorage key ctp-eos-theme, same
+   origin). This file maps mdBook's own variables onto the site's variables,
+   so the whole book follows whichever theme the site has saved -- all 65
+   flow through this one mapping, no per-theme work. */
 
 @import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap');
 
-/* --- Dark default (coal) recolored to CTP-EOS Cynamic --- */
+/* --- mdBook variables mapped onto the site's theme variables ---
+   mdBook's theme class is pinned to coal by ctpverse-theme.js; the VALUES
+   come from the site's data-theme variables, so dark and light site themes
+   both work through this one block. */
 .coal {
-    --bg: #1f2937;
-    --fg: #ffffff;
+    --bg: var(--page);
+    --fg: var(--text);
 
-    --sidebar-bg: #0d1b24;
-    --sidebar-fg: #d1d5db;
-    --sidebar-non-existant: #4b5563;
-    --sidebar-active: #5ed4ff;
-    --sidebar-spacer: #00aeef;
+    --sidebar-bg: var(--blue-wash);
+    --sidebar-fg: var(--text-2);
+    --sidebar-non-existant: var(--muted);
+    --sidebar-active: var(--link);
+    --sidebar-spacer: var(--line);
 
-    --scrollbar: #5ed4ff;
+    --scrollbar: var(--link);
 
-    --icons: #5ed4ff;
-    --icons-hover: #ffffff;
+    --icons: var(--link);
+    --icons-hover: var(--link-hover);
 
-    --links: #5ed4ff;
+    --links: var(--link);
 
-    --inline-code-color: #5ed4ff;
+    --inline-code-color: var(--link);
 
-    --theme-popup-bg: #0d1b24;
-    --theme-popup-border: #4b5563;
-    --theme-hover: #16425c;
+    --theme-popup-bg: var(--blue-wash);
+    --theme-popup-border: var(--border-soft);
+    --theme-hover: var(--blue-soft);
 
-    --quote-bg: #0d1b24;
-    --quote-border: #00aeef;
+    --quote-bg: var(--blue-wash);
+    --quote-border: var(--line);
 
-    --warning-border: #ff8e00;
+    --warning-border: var(--link);
 
-    --table-border-color: #374151;
-    --table-header-bg: #16425c;
-    --table-alternate-bg: #0d1b24;
+    --table-border-color: var(--border-soft);
+    --table-header-bg: var(--blue-soft);
+    --table-alternate-bg: var(--blue-wash);
 
-    --searchbar-border-color: #4b5563;
-    --searchbar-bg: #0d1b24;
-    --searchbar-fg: #ffffff;
-    --searchbar-shadow-color: #00aeef;
-    --searchresults-header-fg: #d1d5db;
-    --searchresults-border-color: #4b5563;
-    --searchresults-li-bg: #0d1b24;
-    --search-mark-bg: #16425c;
-
-    --color-scheme: dark;
+    --searchbar-border-color: var(--border-soft);
+    --searchbar-bg: var(--blue-wash);
+    --searchbar-fg: var(--text);
+    --searchbar-shadow-color: var(--line);
+    --searchresults-header-fg: var(--text-2);
+    --searchresults-border-color: var(--border-soft);
+    --searchresults-li-bg: var(--blue-wash);
+    --search-mark-bg: var(--mark-bg);
 }
 
-/* --- Light theme (if a reader picks it) in CTP-EOS Light --- */
-.light {
-    --bg: #eaf2f8;
-    --fg: #011631;
-
-    --sidebar-bg: #ffffff;
-    --sidebar-fg: #062f4f;
-    --sidebar-non-existant: #9db8cc;
-    --sidebar-active: #062f4f;
-    --sidebar-spacer: #00aeef;
-
-    --scrollbar: #062f4f;
-
-    --icons: #062f4f;
-    --icons-hover: #011631;
-
-    --links: #062f4f;
-
-    --inline-code-color: #062f4f;
-
-    --theme-popup-bg: #ffffff;
-    --theme-popup-border: #9db8cc;
-    --theme-hover: #d7e3ee;
-
-    --quote-bg: #ffffff;
-    --quote-border: #00aeef;
-
-    --table-border-color: #d7e3ee;
-    --table-header-bg: #062f4f;
-    --table-alternate-bg: #ffffff;
-
-    --searchbar-border-color: #9db8cc;
-    --searchbar-bg: #ffffff;
-    --searchbar-fg: #011631;
-
-    --color-scheme: light;
+/* --- mdBook's own theme picker is off: the site drives the theme ---
+   The theme is picked on the main site; the book follows it. */
+#theme-toggle,
+.theme-popup {
+    display: none !important;
 }
 
 /* --- Type — the template's fonts --- */
@@ -97,14 +75,14 @@ body {
 
 .content h1, .content h2, .content h3, .content h4, .content h5, .content h6 {
     font-family: "Rajdhani", "Segoe UI", sans-serif;
-    color: #5ed4ff;
+    color: var(--heading);
     font-weight: 700;
 }
 
 .content h1 {
     font-size: 2.4rem;
     letter-spacing: 1px;
-    border-bottom: 1px solid #00aeef;
+    border-bottom: 1px solid var(--line);
     padding-bottom: 0.3em;
 }
 
@@ -116,10 +94,13 @@ body {
     font-weight: 600;
 }
 
-/* --- Top bar — the template's black nav with a blue rule --- */
+/* --- Top bar — the template's nav background with a theme rule ---
+   The nav bar is black in every site theme (light ones included), and the
+   site hardcodes its nav text near-white for that reason -- so the book's
+   menu bar does the same. Theme variables would go dark-on-black here. */
 #menu-bar {
-    background: #000000;
-    border-bottom: 1px solid #00aeef;
+    background: var(--nav-bg);
+    border-bottom: 1px solid var(--line);
 }
 
 #menu-bar .menu-title {
@@ -127,10 +108,18 @@ body {
     font-weight: 700;
     font-size: 1.25rem;
     letter-spacing: 2px;
-    color: #5ed4ff;
+    color: #f5f7fa;
 }
 
-/* --- Sidebar — Rajdhani, blue-wash, blue active --- */
+#menu-bar .icon-button {
+    color: #f5f7fa;
+}
+
+#menu-bar .icon-button:hover {
+    color: #ffffff;
+}
+
+/* --- Sidebar — Rajdhani, blue-wash, theme accent active --- */
 #sidebar {
     font-family: "Rajdhani", "Segoe UI", sans-serif;
     font-weight: 600;
@@ -142,7 +131,7 @@ body {
 }
 
 #sidebar .part-title {
-    color: #5ed4ff;
+    color: var(--heading);
     font-weight: 700;
     letter-spacing: 1.5px;
     text-transform: uppercase;
@@ -150,16 +139,16 @@ body {
 
 /* --- Prev / next chapter arrows --- */
 .nav-chapters, .mobile-nav-chapters {
-    color: #5ed4ff;
+    color: var(--link);
 }
 
 .nav-chapters:hover, .mobile-nav-chapters:hover {
-    color: #ffffff;
+    color: var(--link-hover);
 }
 
 /* --- Inline code on the blue wash --- */
 .content code {
-    background: #0d1b24;
+    background: var(--blue-wash);
     padding: 0.1em 0.3em;
     border-radius: 3px;
 }

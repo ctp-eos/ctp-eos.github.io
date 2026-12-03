@@ -13,6 +13,7 @@ create-missing = false
 [output.html]
 default-theme = "coal"
 preferred-dark-theme = "coal"
-additional-css = ["ctpverse.css"]
+additional-css = ["themes.css", "ctpverse.css"]
+additional-js = ["ctpverse-theme.js"]
 git-repository-url = "https://github.com/ctp-eos/ctp-eos.github.io"
 edit-url-template = "https://github.com/ctp-eos/ctp-eos.github.io/edit/main/docs/{path}"
