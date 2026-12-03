@@ -1408,3 +1408,5 @@
       .entry-footer a:hover { color: var(--link-hover); }
       .entry-footer a.muse-banner { display: block; margin: 12px 0 0; line-height: 0; text-decoration: none; }
       .entry-footer a.muse-banner img { display: block; max-width: 100%; height: auto; width: auto; }
+/* Long unbroken URLs must wrap on narrow screens, not run off the page. */
+.module-body a { overflow-wrap: anywhere; }
