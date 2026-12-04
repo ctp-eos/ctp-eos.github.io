@@ -295,16 +295,13 @@ body {
   .nav-wide-wrapper { display: none !important; }
   .nav-wrapper { display: block; }
 }
-/* Wide mode: the right column stacks below the book content instead of
-   reserving 360px beside it, so the centre can actually use the full
-   width. Without this, Wide could never bite: at a laptop viewport the
-   centre was already narrower than even the Nuke cap. */
+/* Wide mode: the right column is hidden and the content stops reserving
+   360px for it, so the centre can actually use the full width. (The
+   earlier position:static attempt broke the flex row — the column became
+   a flex item beside the content instead of stacking below it. Hiding it
+   keeps it out of the flex flow entirely.) Nuke mode still shows it. */
 @media only screen and (min-width: 1280px) {
-  html[data-width="full"] #ctp-rightcol {
-    position: static;
-    width: auto;
-    padding: 14px 15px 50px;
-  }
+  html[data-width="full"] #ctp-rightcol { display: none; }
   html[data-width="full"] .page-wrapper { margin-inline-end: 0; }
 }
 /* --- Site Mode width: the book content follows the shared width ---
