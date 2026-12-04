@@ -110,9 +110,6 @@
         }
         sync();
     });
-    mode.addEventListener('input', function () {
-        if (mode.value === 'wide' || mode.value === 'nuke') sync();
-    });
     window.addEventListener("storage", function (e) {
         if (e.key === 'ctp-width' || e.key === 'ctp-eos-width') sync();
     });
