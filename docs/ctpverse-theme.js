@@ -54,3 +54,57 @@
         }
     });
 })();
+
+/* --- Site chrome theme picker (injected nav) ---
+   The <select id="themeSelect"> in the site chrome above the book.
+   Same key (ctp-eos-theme) and VALID list as the main site, so a
+   theme picked in the docs is the theme the site shows, and vice
+   versa. Runs after applyTheme above, so the picker syncs to the
+   theme that was just applied (including ?theme= previews). */
+(function () {
+    var select = document.getElementById('themeSelect');
+    if (!select) return;
+    var VALID = ['ctp-phase-i','club-ctp-light','club-ctp-medium','club-ctp-medium-dark','club-ctp-dark','calamares','eos','eos-light','eos-medium','eos-medium-dark','eos-dark','space-cadet-light','space-cadet-medium','space-cadet-medium-dark','space-cadet-dark','founder','founder-light','founder-medium','founder-medium-dark','founder-dark','midnight-blue','midnight','ctpeteams','ctpenn','tecknotronic-psy','tecknotronic-matrix','ctpix','cdomain-light','cdomain-medium','cdomain-medium-dark','cdomain-dark','frey-light','frey-medium','frey-medium-dark','frey-dark','light','medium','dark','nuke-dark','matrix','amber','catppuccin','cerulean','synthwave','dracula','nord','cyberpunk','tokyonight','solarized','void-signal','plasma-field','cathode-green','deep-current','convergence','convergence-light','convergence-medium','convergence-medium-dark','convergence-dark','corporate','l-files-dark','l-files-white','l-files-ctp-light','l-files-ctp-medium','l-files-ctp-medium-dark','l-files-ctp-dark'];
+    function currentTheme() { return document.documentElement.getAttribute("data-theme") || "eos"; }
+    select.value = currentTheme();
+    function onPick() {
+        var name = select.value;
+        if (VALID.indexOf(name) === -1) name = 'eos';
+        document.documentElement.setAttribute("data-theme", name);
+        try { localStorage.setItem('ctp-eos-theme', name); } catch (e) {}
+        select.value = name;
+    }
+    select.addEventListener('change', onPick);
+    select.addEventListener('input', onPick);
+    window.addEventListener("storage", function (e) {
+        if (e.key === 'ctp-eos-theme') select.value = currentTheme();
+    });
+})();
+
+/* --- Site chrome height: sidebar + menu-bar sit below the sticky chrome ---
+   The chrome (masthead + top nav) is sticky at the top of the page and
+   spans the full width, above both the sidebar and the content. Its
+   height varies (the nav wraps on narrow screens), so measure the real
+   rendered height and expose it as --ctp-chrome-height on <html>.
+   ctpverse.css uses it for the sidebar top and the menu-bar sticky top.
+   Re-measured on resize, on font load (webfont metrics shift the
+   masthead height), and on window load, so the offset tracks the real
+   chrome at every width. Runs at end of body, before first paint. */
+(function () {
+    var root = document.documentElement;
+    function measure() {
+        var chrome = document.querySelector('.ctp-site-chrome');
+        if (!chrome) return;
+        root.style.setProperty('--ctp-chrome-height', chrome.offsetHeight + 'px');
+    }
+    measure();
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(measure);
+    }
+    var resizeTimer = null;
+    window.addEventListener('resize', function () {
+        if (resizeTimer) clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(measure, 120);
+    });
+    window.addEventListener('load', measure);
+})();

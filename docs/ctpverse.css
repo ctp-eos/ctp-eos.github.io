@@ -157,3 +157,200 @@ body {
     background: transparent;
     padding: 0;
 }
+
+/* --- CTP-EOS site chrome (masthead + top nav) above the book ---
+   Rules copied from the site stylesheet (assets/css/main.css) and
+   scoped under .ctp-site-chrome so they cannot touch mdBook's own
+   classes. Variables come from themes.css [data-theme] blocks, so
+   the chrome follows all 65 site themes. The chrome is a direct
+   child of <body>, before #body-container, so it spans the FULL
+   viewport width above BOTH the sidebar and the content -- the
+   sidebar starts below it, not beside it. It is sticky at the top
+   (the sidebar top and the menu-bar sticky top sit at
+   --ctp-chrome-height, measured in JS, since the nav wraps on
+   narrow screens). */
+.ctp-site-chrome { position: sticky; top: 0; z-index: 200; width: 100%; box-sizing: border-box; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.55; }
+#sidebar { top: var(--ctp-chrome-height, 0px); }
+.ctp-site-chrome .masthead { background: var(--outer); border-bottom: 2px solid var(--line); padding: 14px 18px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; width: 100%; box-sizing: border-box; }
+.ctp-site-chrome .masthead .logo-mark { width: 64px; height: 64px; flex: 0 0 64px; display: flex; align-items: center; justify-content: center; background: var(--mark-bg); color: var(--mark-text); border: 1px solid var(--border-soft); font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 25px; letter-spacing: 2px; }
+.ctp-site-chrome .masthead .wordmark { flex: 1 1 260px; min-width: 220px; }
+.ctp-site-chrome .masthead .wordmark .name { font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 3px; color: var(--heading); line-height: 1.05; text-transform: uppercase; }
+.ctp-site-chrome .masthead .wordmark .tag { color: var(--muted); font-size: 13px; margin-top: 3px; max-width: 560px; }
+.ctp-site-chrome .theme-picker { display: flex; align-items: center; gap: 8px; }
+.ctp-site-chrome .theme-picker label { font-family: "Share Tech Mono", monospace; font-size: 12px; color: #cfd6de; text-transform: uppercase; letter-spacing: 1px; }
+.ctp-site-chrome .theme-picker select { background: #17191f; color: #f5f7fa; border: 1px solid rgba(255,255,255,.38); font: inherit; font-size: 13px; padding: 4px 8px; max-width: 120px; min-height: 36px; }
+.ctp-site-chrome .theme-picker select option { background: #17191f; color: #f5f7fa; }
+.ctp-site-chrome .topnav { background: var(--nav-bg); border-bottom: 1px solid var(--border-soft); display: flex; flex-wrap: nowrap; align-items: center; padding: 0; gap: 2px 10px; width: 100%; box-sizing: border-box; }
+.ctp-site-chrome .nav-links { display: flex; flex-wrap: nowrap; align-items: center; }
+.ctp-site-chrome .topnav a { font-family: "Rajdhani", sans-serif; font-weight: 600; font-size: 16px; letter-spacing: 1.5px; text-transform: uppercase; color: #f5f7fa; padding: 10px 10px; min-height: 40px; display: inline-flex; align-items: center; border-right: 1px solid rgba(255,255,255,.16); white-space: nowrap; }
+.ctp-site-chrome .topnav a:hover { color: #ffffff; background: rgba(255,255,255,.14); text-decoration: none; }
+.ctp-site-chrome .topnav a[aria-current="page"] { background: rgba(255,255,255,.14); color: #ffffff; }
+.ctp-site-chrome .nav-controls { display: flex; align-items: center; gap: 10px; margin-left: auto; padding: 6px 10px 6px 0; flex-wrap: nowrap; flex: none; }
+@media (max-width: 1500px) { .ctp-site-chrome .topnav { flex-wrap: wrap; } .ctp-site-chrome .nav-links { flex-wrap: wrap; } }
+@media (max-width: 720px) {
+  .ctp-site-chrome .masthead .wordmark .name { font-size: 24px; }
+  .ctp-site-chrome .topnav { flex-wrap: wrap; }
+  .ctp-site-chrome .topnav a { font-size: 15px; padding: 10px 8px; }
+  .ctp-site-chrome .nav-links { flex-wrap: wrap; }
+  .ctp-site-chrome .nav-controls { flex-wrap: wrap; min-width: 0; flex: 1 1 auto; margin-left: 0; padding: 8px 10px; gap: 8px; }
+  .ctp-site-chrome .nav-controls .theme-picker { flex: 1 1 100%; min-width: 0; }
+  .ctp-site-chrome .nav-controls .theme-picker select { max-width: none; flex: 1 1 auto; min-width: 0; }
+}
+@media print { .ctp-site-chrome { display: none !important; } }
+
+/* Per-theme masthead wordmark overrides, from the site stylesheet.
+   (The base rules above use var(--heading)/var(--muted); these 42
+   rules exist because for some themes the variable alone gives the
+   wrong masthead color. Scoped under .ctp-site-chrome.) */
+[data-theme="ctp-phase-i"] .ctp-site-chrome .masthead .wordmark .name{color:#FFFFFF}
+[data-theme="ctp-phase-i"] .ctp-site-chrome .masthead .wordmark .tag{color:#B0B8FF}
+[data-theme="club-ctp-light"] .ctp-site-chrome .masthead .wordmark .name{color:#FFFFFF}
+[data-theme="club-ctp-light"] .ctp-site-chrome .masthead .wordmark .tag{color:#B0B8FF}
+[data-theme="club-ctp-medium"] .ctp-site-chrome .masthead .wordmark .name{color:#E9EDFF}
+[data-theme="club-ctp-medium"] .ctp-site-chrome .masthead .wordmark .tag{color:#A9B8FF}
+[data-theme="light"] .ctp-site-chrome .masthead .wordmark .name{color:#ffffff}
+[data-theme="light"] .ctp-site-chrome .masthead .wordmark .tag{color:#b0bec5}
+[data-theme="medium"] .ctp-site-chrome .masthead .wordmark .name{color:#eef3f7}
+[data-theme="medium"] .ctp-site-chrome .masthead .wordmark .tag{color:#c6d4e0}
+[data-theme="eos-medium"] .ctp-site-chrome .masthead .wordmark .name{color:#eaf2f8}
+[data-theme="eos-medium"] .ctp-site-chrome .masthead .wordmark .tag{color:#c0c8d0}
+[data-theme="eos-medium-dark"] .ctp-site-chrome .masthead .wordmark .name{color:#7ed6ff}
+[data-theme="eos-dark"] .ctp-site-chrome .masthead .wordmark .name{color:#5ed4ff}
+[data-theme="space-cadet-medium"] .ctp-site-chrome .masthead .wordmark .name{color:#E8E8F2}
+[data-theme="space-cadet-medium"] .ctp-site-chrome .masthead .wordmark .tag{color:#B8B8CC}
+[data-theme="space-cadet-medium-dark"] .ctp-site-chrome .masthead .wordmark .name{color:#B8B8E8}
+[data-theme="space-cadet-dark"] .ctp-site-chrome .masthead .wordmark .name{color:#A8A8E0}
+[data-theme="founder-medium"] .ctp-site-chrome .masthead .wordmark .name{color:#e8f1f6}
+[data-theme="founder-medium"] .ctp-site-chrome .masthead .wordmark .tag{color:#a8c4d4}
+[data-theme="midnight-blue"] .ctp-site-chrome .masthead .wordmark .name{color:#8FB4FF}
+[data-theme="midnight"] .ctp-site-chrome .masthead .wordmark .name{color:#E0E0E0}
+[data-theme="tecknotronic-psy"] .ctp-site-chrome .masthead .wordmark .name{color:#5ed4ff}
+[data-theme="tecknotronic-matrix"] .ctp-site-chrome .masthead .wordmark .name{color:#5eff8a}
+[data-theme="ctpix"] .ctp-site-chrome .masthead .wordmark .name{color:#eaeaea}
+[data-theme="cdomain-light"] .ctp-site-chrome .masthead .wordmark .name{color:#2f6fd0}
+[data-theme="cdomain-medium"] .ctp-site-chrome .masthead .wordmark .name{color:#f5f7ff}
+[data-theme="cdomain-medium-dark"] .ctp-site-chrome .masthead .wordmark .name{color:#f2f5ff}
+[data-theme="cdomain-dark"] .ctp-site-chrome .masthead .wordmark .name{color:#f0f4ff}
+[data-theme="frey-light"] .ctp-site-chrome .masthead .wordmark .name{color:#294155}
+[data-theme="frey-medium"] .ctp-site-chrome .masthead .wordmark .name{color:#12283b}
+[data-theme="frey-medium-dark"] .ctp-site-chrome .masthead .wordmark .name{color:#ffffff}
+[data-theme="frey-dark"] .ctp-site-chrome .masthead .wordmark .name{color:#ffffff}
+[data-theme="solarized"] .ctp-site-chrome .masthead .wordmark .name{color:#fdf6e3}
+[data-theme="void-signal"] .ctp-site-chrome .masthead .wordmark .name{color:#B3A1FF}
+[data-theme="plasma-field"] .ctp-site-chrome .masthead .wordmark .name{color:#FF8FAB}
+[data-theme="cathode-green"] .ctp-site-chrome .masthead .wordmark .name{color:#6FF2B0}
+[data-theme="deep-current"] .ctp-site-chrome .masthead .wordmark .name{color:#7CC6FF}
+[data-theme="convergence-medium"] .ctp-site-chrome .masthead .wordmark .name{color:#BFDDE9}
+[data-theme="convergence-medium"] .ctp-site-chrome .masthead .wordmark .tag{color:#91B9CD}
+[data-theme="l-files-ctp-medium"] .ctp-site-chrome .masthead .wordmark .name{color:#F0F0F0}
+[data-theme="l-files-ctp-medium"] .ctp-site-chrome .masthead .wordmark .tag{color:#69A0C1}
+
+/* --- Menu-bar: always sticky just below the site chrome ---
+   The site chrome sits above the whole book (sidebar + content), so
+   the book menu-bar no longer starts at document y~0 -- and mdBook's
+   JS-driven menu pinning (book.js controllMenu) assumes it does: it
+   pins the bar at its natural document position, which now leaves a
+   gap at the top and the bar floating over content when scrolled.
+   Fix: make the bar plain CSS sticky, always at
+   top: --ctp-chrome-height (just below the sticky chrome), drop the
+   hover placeholder the smart-hide UX needed, and remove .page's
+   negative top margin (it only compensated for that placeholder).
+   The bar then sticks below the chrome for the rest of the chapter.
+   The JS class toggling and inline top are neutralised by the
+   !important rules. Selector #page-wrapper #menu-bar (2,0,0) beats
+   the stock #menu-bar.sticky / .js #menu-bar:hover rules (1,2,0);
+   the only higher stock selector needs the hidden placeholder hovered. */
+#menu-bar-hover-placeholder { display: none !important; }
+#page-wrapper #menu-bar { position: sticky !important; top: var(--ctp-chrome-height, 0px) !important; border-block-end-color: var(--table-border-color) !important; }
+.page { margin-block-start: 0 !important; }
+
+/* --- Right column: the site's right sidebar modules beside the book ---
+   The 4 modules from layouts/partials/sidebar-right.html (CTP Music,
+   System Status, CTPVerse Dashboard, Support CTP GoFundMe) live in an
+   <aside id="ctp-rightcol"> in index.hbs, after #page-wrapper inside
+   #body-container. (The Visions from C-domain art viewer was dropped:
+   too busy for a reading page.) On wide screens it is a fixed
+   column on the right, below the full-width chrome, beside the content;
+   on narrow screens it stacks in flow below the book content.
+   Module rules are copied from the site stylesheet (assets/css/main.css)
+   and scoped under #ctp-rightcol; variables come from themes.css
+   [data-theme] blocks, so the modules follow all 65 themes. */
+#ctp-rightcol { box-sizing: border-box; }
+#ctp-rightcol.col-right { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+/* Narrow screens: the column stacks in flow below the book content. */
+#ctp-rightcol { position: static; width: auto; margin: 0; padding: 14px 15px 50px; }
+@media only screen and (min-width: 1280px) {
+  #ctp-rightcol {
+    position: fixed;
+    top: var(--ctp-chrome-height, 0px);
+    right: 0;
+    bottom: 0;
+    width: 302px;
+    overflow-y: auto;
+    padding: 14px 14px 40px;
+    z-index: 5;
+  }
+  /* Content leaves room for the right column. */
+  .page-wrapper { margin-inline-end: 302px; }
+  /* The wide prev/next arrows would sit on top of the right column; use
+     the bottom prev/next buttons instead. */
+  .nav-wide-wrapper { display: none !important; }
+  .nav-wrapper { display: block; }
+}
+@media print { #ctp-rightcol { display: none !important; } }
+
+/* --- Right-column modules --- */
+#ctp-rightcol .module { background: var(--surface); border: 1px solid var(--border-soft); }
+#ctp-rightcol .module-title { font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 15px; letter-spacing: 2px; text-transform: uppercase; color: var(--heading); background: var(--blue-wash); border-bottom: 1px solid var(--line); padding: 8px 12px; }
+#ctp-rightcol .module-body { padding: 12px; }
+#ctp-rightcol .module-body p { margin: 0 0 10px; color: var(--text-2); }
+#ctp-rightcol .module-body p:last-child { margin-bottom: 0; }
+#ctp-rightcol .module-body a { overflow-wrap: anywhere; }
+#ctp-rightcol a { color: var(--link); }
+#ctp-rightcol a:hover { color: var(--link-hover); }
+
+/* System Status table (mdBook's global table rules are reset here). */
+#ctp-rightcol .status table { width: 100%; margin: 0; }
+#ctp-rightcol .status td { padding: 6px 4px; border: 0; border-bottom: 1px solid var(--border-faint); vertical-align: top; }
+#ctp-rightcol .status tr:last-child td { border-bottom: none; }
+#ctp-rightcol .status td.k { font-family: "Share Tech Mono", monospace; font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; width: 38%; padding-top: 8px; }
+#ctp-rightcol .status td.v { color: var(--text); }
+
+/* Dashboard promo + buttons. */
+#ctp-rightcol .promo .big { font-family: "Rajdhani", sans-serif; font-size: 19px; font-weight: 700; color: var(--heading); letter-spacing: 1px; }
+#ctp-rightcol .btn { display: inline-block; margin-top: 8px; background: var(--btn-bg); color: var(--btn-text) !important; border: 1px solid var(--border-soft); padding: 8px 14px; min-height: 38px; font-family: "Rajdhani", sans-serif; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; font-size: 14px; }
+#ctp-rightcol .btn:hover { border-color: var(--hover-border); text-decoration: none; }
+#ctp-rightcol .btn-primary { background: var(--blue); border-color: var(--line); color: #ffffff !important; }
+
+/* Support CTP — GoFundMe. */
+#ctp-rightcol #support-ctp { scroll-margin-top: 52px; }
+#ctp-rightcol .support-subtitle { margin: 0; padding: 6px 8px; font-size: 11px; line-height: 1.5; text-align: center; color: var(--text-2); background: var(--blue-wash); border-bottom: 1px solid var(--border-soft); }
+#ctp-rightcol .support-logo { display: block; width: 100%; height: auto; border-bottom: 1px solid var(--border-soft); background: #000000; }
+#ctp-rightcol .support-logo-link { display: block; line-height: 0; cursor: pointer; }
+#ctp-rightcol .support-actions { margin: 10px 0 8px; text-align: center; }
+#ctp-rightcol .support-body p { margin: 0 0 8px; }
+#ctp-rightcol .support-body p:last-child { margin-bottom: 0; }
+
+/* CTP Music — laut.fm widget + station toggle. */
+#ctp-rightcol #ctp-music { background: var(--blue-wash); }
+#ctp-rightcol #ctp-music .module-title a { color: inherit; text-decoration: none; }
+#ctp-rightcol #ctp-music .module-title a:hover { text-decoration: underline; }
+#ctp-rightcol .mp-widget { width: 100%; max-width: 399px; height: 190px; margin: 0 auto; border: 0; display: block; background: var(--blue-wash); }
+#ctp-rightcol .mp-note { font-size: 12.5px; color: var(--text); margin: 8px 0 0; }
+#ctp-rightcol .mp-group { font-family: "Rajdhani", sans-serif; font-weight: 600; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--heading); line-height: 1.3; }
+#ctp-rightcol .cdom-head { font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 18px; letter-spacing: 2px; text-transform: uppercase; color: var(--heading); margin: 12px 0 6px; }
+#ctp-rightcol .cdom-body { font-size: 14px; color: var(--text-2); margin: 0; }
+#ctp-rightcol #ctp-music .module-title { color: var(--text); }
+#ctp-rightcol #ctp-music .mp-label { color: var(--text); }
+#ctp-rightcol #ctp-music .mp-group { color: var(--text); }
+#ctp-rightcol #ctp-music .cdom-head { color: var(--text); }
+#ctp-rightcol #ctp-music a { color: var(--text); text-decoration: underline; }
+#ctp-rightcol .mp-station-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+#ctp-rightcol .mp-nav { width: 40px; height: 40px; flex: none; border-radius: 50%; cursor: pointer; background: var(--btn-bg); color: var(--btn-text); border: 1px solid var(--border-soft); display: grid; place-items: center; padding: 0; font-size: 19px; line-height: 1; font-family: Tahoma, Verdana, sans-serif; }
+#ctp-rightcol .mp-nav:hover { border-color: var(--hover-border); }
+#ctp-rightcol .mp-station-row .mp-channel-wrap { flex: 1; min-width: 0; text-align: center; }
+#ctp-rightcol .mp-label { font-family: "Share Tech Mono", monospace; font-size: 11px; letter-spacing: 1px; text-transform: uppercase; color: var(--muted); }
+#ctp-rightcol .mp-channel { font-family: "Rajdhani", sans-serif; font-size: 19px; font-weight: 700; color: var(--text); line-height: 1.2; margin: 2px 0; }
+#ctp-rightcol .mp-genre { font-size: 12px; color: var(--text); }
+#ctp-rightcol .mp-status { margin-top: 9px; font-size: 12px; font-weight: 600; letter-spacing: .03em; color: var(--text); }
+#ctp-rightcol .mp-source { font-family: "Share Tech Mono", monospace; font-size: 11px; color: var(--text); word-break: break-all; margin-top: 3px; }
