@@ -290,6 +290,9 @@ body {
   }
   /* Content leaves room for the right column. */
   .page-wrapper { margin-inline-end: 360px; }
+  /* Short pages leave a big empty gap in the centre when scrolling:
+     the book content always fills at least most of the viewport. */
+  .page-wrapper main { min-height: 70vh; }
   /* The wide prev/next arrows would sit on top of the right column; use
      the bottom prev/next buttons instead. */
   .nav-wide-wrapper { display: none !important; }
