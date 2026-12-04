@@ -285,13 +285,13 @@ body {
     top: var(--ctp-chrome-height, 0px);
     right: 0;
     bottom: 0;
-    width: 302px;
+    width: 360px;
     overflow-y: auto;
     padding: 14px 14px 40px;
     z-index: 5;
   }
   /* Content leaves room for the right column. */
-  .page-wrapper { margin-inline-end: 302px; }
+  .page-wrapper { margin-inline-end: 360px; }
   /* The wide prev/next arrows would sit on top of the right column; use
      the bottom prev/next buttons instead. */
   .nav-wide-wrapper { display: none !important; }
