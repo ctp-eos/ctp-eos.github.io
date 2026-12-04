@@ -33,6 +33,7 @@
         <!-- Custom theme stylesheets -->
         <link rel="stylesheet" href="themes.css">
         <link rel="stylesheet" href="ctpverse.css">
+        <link rel="stylesheet" href="ctpcea.css">
 
     </head>
     <body class="sidebar-visible no-js">
@@ -46,6 +47,23 @@
           <div class="tag">The 'CTP Energy Operating System' or the 'CTP Extraterrestrial Operating System' &mdash; Digital Gateway to the CTPVerse &amp; the C-domain. The 'Disclosure Linux' for advancing consciousness.</div>
         </div>
       </header>
+      <!-- CTPCEA — CTP Conscious Energy Activator. Same eye-slit strip as the
+           main sites: 10 strips, toggle + "< >" arrows, 10s auto-advance.
+           Images are the docs' own copies in assets/ctpcea/. -->
+      <section class="ctpcea" id="ctpcea" aria-label="CTP Conscious Energy Activator">
+        <div class="ctpcea-slide is-active"><picture><source media="(max-width: 700px)" srcset="assets/ctpcea/ctpcea-1-800.jpg"><img src="assets/ctpcea/ctpcea-1.jpg" alt="" aria-hidden="true" fetchpriority="high"></picture></div>
+        <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="assets/ctpcea/ctpcea-2-800.jpg"><img src="assets/ctpcea/ctpcea-2.jpg" alt="" aria-hidden="true" loading="lazy"></picture></div>
+        <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="assets/ctpcea/ctpcea-3-800.jpg"><img src="assets/ctpcea/ctpcea-3.jpg" alt="" aria-hidden="true" loading="lazy"></picture></div>
+        <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="assets/ctpcea/ctpcea-4-800.jpg"><img src="assets/ctpcea/ctpcea-4.jpg" alt="" aria-hidden="true" loading="lazy"></picture></div>
+        <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="assets/ctpcea/ctpcea-5-800.jpg"><img src="assets/ctpcea/ctpcea-5.jpg" alt="" aria-hidden="true" loading="lazy"></picture></div>
+        <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="assets/ctpcea/ctpcea-6-800.jpg"><img src="assets/ctpcea/ctpcea-6.jpg" alt="" aria-hidden="true" loading="lazy"></picture></div>
+        <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="assets/ctpcea/ctpcea-7-800.jpg"><img src="assets/ctpcea/ctpcea-7.jpg" alt="" aria-hidden="true" loading="lazy"></picture></div>
+        <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="assets/ctpcea/ctpcea-8-800.jpg"><img src="assets/ctpcea/ctpcea-8.jpg" alt="" aria-hidden="true" loading="lazy"></picture></div>
+        <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="assets/ctpcea/ctpcea-9-800.jpg"><img src="assets/ctpcea/ctpcea-9.jpg" alt="" aria-hidden="true" loading="lazy"></picture></div>
+        <div class="ctpcea-slide"><picture><source media="(max-width: 700px)" srcset="assets/ctpcea/ctpcea-10-800.jpg"><img src="assets/ctpcea/ctpcea-10.jpg" alt="" aria-hidden="true" loading="lazy"></picture></div>
+        <button type="button" class="ctpcea-arrow ctpcea-prev" id="ctpceaPrev" aria-label="Previous">&lt;</button>
+        <button type="button" class="ctpcea-arrow ctpcea-next" id="ctpceaNext" aria-label="Next">&gt;</button>
+      </section>
       <nav class="topnav" aria-label="Main navigation">
         <div class="nav-links">
           <a href="/">Home</a>
@@ -58,6 +76,7 @@
           <a href="/docs/" aria-current="page">Docs</a>
         </div>
         <div class="nav-controls">
+          <button type="button" class="ctpcea-toggle" id="ctpceaToggle" aria-pressed="true" title="Toggle the CTP Conscious Energy Activator strip">CTPCEA</button>
           <div class="theme-picker">
             <label for="themeSelect">Theme</label>
             <select id="themeSelect" aria-label="Site theme">
@@ -406,6 +425,7 @@
         <!-- Custom JS scripts -->
         <script src="ctpverse-theme-v2.js"></script>
         <script src="ctp-music.js"></script>
+        <script src="ctpcea.js"></script>
 
 
     </div>
