@@ -81,40 +81,6 @@
     });
 })();
 
-/* --- Site chrome width picker (Site Mode) ---
-   The <select id="siteModeSelect"> in the site chrome, left of the theme
-   picker. Same behaviour as the main site (static/js/main.js): wide and
-   nuke set the width in place and share it via localStorage (ctp-width
-   and ctp-eos-width), so the docs and the site stay in step; corporate
-   navigates to /corporate/. Runs after the pre-paint bootstrap, so the
-   picker syncs to the width that was just applied. */
-(function () {
-    var mode = document.getElementById('siteModeSelect');
-    if (!mode) return;
-    function currentWidth() { return document.documentElement.getAttribute("data-width") || "nuke"; }
-    function sync() { mode.value = (currentWidth() === 'full') ? 'wide' : 'nuke'; }
-    function storeWidth(value) {
-        try { localStorage.setItem('ctp-width', value); } catch (e) {}
-        try { localStorage.setItem('ctp-eos-width', value); } catch (e) {}
-    }
-    sync();
-    mode.addEventListener('change', function () {
-        if (mode.value === 'wide') {
-            document.documentElement.setAttribute("data-width", "full");
-            storeWidth('full');
-        } else if (mode.value === 'nuke') {
-            document.documentElement.setAttribute("data-width", "nuke");
-            storeWidth('nuke');
-        } else {
-            window.location.href = '/corporate/';
-        }
-        sync();
-    });
-    window.addEventListener("storage", function (e) {
-        if (e.key === 'ctp-width' || e.key === 'ctp-eos-width') sync();
-    });
-})();
-
 /* --- Site chrome height: sidebar + menu-bar sit below the sticky chrome ---
    The chrome (masthead + top nav) is sticky at the top of the page and
    spans the full width, above both the sidebar and the content. Its
