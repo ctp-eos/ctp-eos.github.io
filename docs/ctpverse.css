@@ -281,12 +281,10 @@ body {
 #ctp-rightcol { position: static; width: auto; margin: 0; padding: 14px 15px 50px; }
 @media only screen and (min-width: 1280px) {
   #ctp-rightcol {
-    position: fixed;
+    position: absolute;
     top: var(--ctp-chrome-height, 0px);
     right: 0;
-    bottom: 0;
     width: 360px;
-    overflow-y: auto;
     padding: 14px 14px 40px;
     z-index: 5;
   }

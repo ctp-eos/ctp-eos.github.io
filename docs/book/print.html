@@ -1,0 +1,547 @@
+<!DOCTYPE HTML>
+<html lang="en" class="coal" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <!-- Set the site theme before first paint (same key as the main site) -->
+        <script>(function(){try{var VALID=['ctp-phase-i','club-ctp-light','club-ctp-medium','club-ctp-medium-dark','club-ctp-dark','calamares','eos','eos-light','eos-medium','eos-medium-dark','eos-dark','space-cadet-light','space-cadet-medium','space-cadet-medium-dark','space-cadet-dark','founder','founder-light','founder-medium','founder-medium-dark','founder-dark','midnight-blue','midnight','ctpeteams','ctpenn','tecknotronic-psy','tecknotronic-matrix','ctpix','cdomain-light','cdomain-medium','cdomain-medium-dark','cdomain-dark','frey-light','frey-medium','frey-medium-dark','frey-dark','light','medium','dark','nuke-dark','matrix','amber','catppuccin','cerulean','synthwave','dracula','nord','cyberpunk','tokyonight','solarized','void-signal','plasma-field','cathode-green','deep-current','convergence','convergence-light','convergence-medium','convergence-medium-dark','convergence-dark','corporate','l-files-dark','l-files-white','l-files-ctp-light','l-files-ctp-medium','l-files-ctp-medium-dark','l-files-ctp-dark'];var m=/[?&]theme=([A-Za-z0-9-]+)/.exec(location.search);var t=m?decodeURIComponent(m[1]):null;if(!t||VALID.indexOf(t)===-1){t=localStorage.getItem('ctp-eos-theme');}if(t&&VALID.indexOf(t)>-1){document.documentElement.setAttribute('data-theme',t);}else{document.documentElement.setAttribute('data-theme','eos');}}catch(e){}})();</script>
+        <title>CTP-EOS Documentation</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+        
+        <meta name="description" content="Documentation for CTP-EOS, the disclosure Linux distribution.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon.svg">
+        <link rel="shortcut icon" href="favicon.png">
+        <link rel="stylesheet" href="css/variables.css">
+        <link rel="stylesheet" href="css/general.css">
+        <link rel="stylesheet" href="css/chrome.css">
+        <link rel="stylesheet" href="css/print.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="FontAwesome/css/font-awesome.css">
+        <link rel="stylesheet" href="fonts/fonts.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" href="highlight.css">
+        <link rel="stylesheet" href="tomorrow-night.css">
+        <link rel="stylesheet" href="ayu-highlight.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="themes.css">
+        <link rel="stylesheet" href="ctpverse.css">
+
+    </head>
+    <body class="sidebar-visible no-js">
+    <!-- CTP-EOS site chrome: masthead + top nav, full width above the book. -->
+    <!-- Nav links are root-relative so the homepage anchors land on /. -->
+    <div class="ctp-site-chrome">
+      <header class="masthead">
+        <div class="logo-mark" role="img" aria-label="CTP">CTP</div>
+        <div class="wordmark">
+          <div class="name">CTP-EOS<sup style="font-size:14px; letter-spacing:0;">&trade;</sup></div>
+          <div class="tag">The Operating System &mdash; Digital Gateway to the CTPVerse. The disclosure Linux you will install, boot, and live in every day.</div>
+        </div>
+      </header>
+      <nav class="topnav" aria-label="Main navigation">
+        <div class="nav-links">
+          <a href="/">Home</a>
+          <a href="/#the-os">The OS</a>
+          <a href="/#editions">Editions</a>
+          <a href="/#rollout">Rollout</a>
+          <a href="/press/">Press Room</a>
+          <a href="https://club-ctp.github.io/" target="_blank" rel="noopener">Club CTP</a>
+          <a href="/#ecosystem">Ecosystem</a>
+          <a href="/docs/" aria-current="page">Docs</a>
+        </div>
+        <div class="nav-controls">
+          <div class="theme-picker">
+            <label for="themeSelect">Theme</label>
+            <select id="themeSelect" aria-label="Site theme">
+              <option value="ctp-phase-i">CTP Phase I</option>
+              <option value="club-ctp-light">Club CTP Light</option>
+              <option value="club-ctp-medium">Club CTP Medium</option>
+              <option value="club-ctp-medium-dark">Club CTP Medium Dark</option>
+              <option value="club-ctp-dark">Club CTP Dark</option>
+              <option value="calamares">CTP-EOS Calamares</option>
+              <option value="eos" selected>CTP-EOS Cynamic</option>
+              <option value="eos-light">CTP-EOS Light</option>
+              <option value="eos-medium">CTP-EOS Medium</option>
+              <option value="eos-medium-dark">CTP-EOS Medium Dark</option>
+              <option value="eos-dark">CTP-EOS Dark</option>
+              <option value="space-cadet-light">CTP Space Cadet Light</option>
+              <option value="space-cadet-medium">CTP Space Cadet Medium</option>
+              <option value="space-cadet-medium-dark">CTP Space Cadet Medium Dark</option>
+              <option value="space-cadet-dark">CTP Space Cadet Dark</option>
+              <option value="founder">CTP Founder</option>
+              <option value="founder-light">CTP Founder Light</option>
+              <option value="founder-medium">CTP Founder Medium</option>
+              <option value="founder-medium-dark">CTP Founder Medium Dark</option>
+              <option value="founder-dark">CTP Founder Dark</option>
+              <option value="midnight-blue">CTP Midnight Blue</option>
+              <option value="midnight">CTP Midnight</option>
+              <option value="ctpeteams">CTPETEAMS</option>
+              <option value="ctpenn">CTPENN</option>
+              <option value="tecknotronic-psy">CTP Tecknotronic Psy</option>
+              <option value="tecknotronic-matrix">CTP Tecknotronic Matrix</option>
+              <option value="ctpix">CTPIX</option>
+              <option value="cdomain-light">C-domain Light</option>
+              <option value="cdomain-medium">C-domain Medium</option>
+              <option value="cdomain-medium-dark">C-domain Medium Dark</option>
+              <option value="cdomain-dark">C-domain Dark</option>
+              <option value="frey-light">Frey Light</option>
+              <option value="frey-medium">Frey Medium</option>
+              <option value="frey-medium-dark">Frey Medium Dark</option>
+              <option value="frey-dark">Frey Dark</option>
+              <option value="light">CTP Light</option>
+              <option value="medium">CTP Medium</option>
+              <option value="dark">CTP Dark</option>
+              <option value="nuke-dark">CTP Nuke Dark</option>
+              <option value="matrix">CTP Matrix</option>
+              <option value="amber">CTP Amber</option>
+              <option value="catppuccin">CTP Catppuccin</option>
+              <option value="cerulean">CTP Cerulean</option>
+              <option value="synthwave">CTP Synthwave</option>
+              <option value="dracula">CTP Dracula</option>
+              <option value="nord">CTP Nord</option>
+              <option value="cyberpunk">CTP Cyberpunk</option>
+              <option value="tokyonight">CTP Tokyo Night</option>
+              <option value="solarized">CTP Solarized</option>
+              <option value="void-signal">CTP Void Signal</option>
+              <option value="plasma-field">CTP Plasma Field</option>
+              <option value="cathode-green">CTP Cathode Green</option>
+              <option value="deep-current">CTP Deep Current</option>
+              <option value="convergence">CTP Convergence</option>
+              <option value="convergence-light">CTP Convergence Light</option>
+              <option value="convergence-medium">CTP Convergence Medium</option>
+              <option value="convergence-medium-dark">CTP Convergence Medium Dark</option>
+              <option value="convergence-dark">CTP Convergence Dark</option>
+              <option value="corporate">CTP Corporate</option>
+              <option value="l-files-dark">CTP L-Files News Dark</option>
+              <option value="l-files-white">CTP L-Files News Light</option>
+              <option value="l-files-ctp-light">CTP L-Files Light</option>
+              <option value="l-files-ctp-medium">CTP L-Files Medium</option>
+              <option value="l-files-ctp-medium-dark">CTP L-Files Medium Dark</option>
+              <option value="l-files-ctp-dark">CTP L-Files Dark</option>
+            </select>
+          </div>
+        </div>
+      </nav>
+    </div>
+    <div id="body-container">
+        <!-- Provide site root to javascript -->
+        <script>
+            var path_to_root = "";
+            var default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "coal" : "coal";
+        </script>
+
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                var theme = localStorage.getItem('mdbook-theme');
+                var sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            var theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            var html = document.querySelector('html');
+            html.classList.remove('coal')
+            html.classList.add(theme);
+            var body = document.querySelector('body');
+            body.classList.remove('no-js')
+            body.classList.add('js');
+        </script>
+
+        <input type="checkbox" id="sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            var body = document.querySelector('body');
+            var sidebar = null;
+            var sidebar_toggle = document.getElementById("sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+            }
+            sidebar_toggle.checked = sidebar === 'visible';
+            body.classList.remove('sidebar-visible');
+            body.classList.add("sidebar-" + sidebar);
+        </script>
+
+        <nav id="sidebar" class="sidebar" aria-label="Table of contents">
+            <div class="sidebar-scrollbox">
+                <ol class="chapter"><li class="chapter-item expanded affix "><a href="introduction.html">Introduction</a></li><li class="chapter-item expanded affix "><li class="part-title">Guides</li><li class="chapter-item expanded "><a href="migration.html"><strong aria-hidden="true">1.</strong> Migration Guide</a></li><li><ol class="section"><li class="chapter-item expanded "><a href="migration/01-why-people-leave-windows.html"><strong aria-hidden="true">1.1.</strong> Why People Leave Windows</a></li><li class="chapter-item expanded "><a href="migration/02-what-linux-is.html"><strong aria-hidden="true">1.2.</strong> What Linux Is</a></li><li class="chapter-item expanded "><a href="migration/03-what-ctp-eos-is.html"><strong aria-hidden="true">1.3.</strong> What CTP-EOS Is</a></li><li class="chapter-item expanded "><a href="migration/04-more-open-more-supported.html"><strong aria-hidden="true">1.4.</strong> More Open, More Widely Supported</a></li><li class="chapter-item expanded "><a href="migration/05-the-migration-pathway.html"><strong aria-hidden="true">1.5.</strong> The Migration Pathway</a></li><li class="chapter-item expanded "><a href="migration/06-your-first-week.html"><strong aria-hidden="true">1.6.</strong> Your First Week on CTP-EOS</a></li><li class="chapter-item expanded "><a href="migration/07-faq.html"><strong aria-hidden="true">1.7.</strong> FAQ</a></li></ol></li><li class="chapter-item expanded "><a href="owners-manual.html"><strong aria-hidden="true">2.</strong> Owner's Manual</a></li></ol>
+            </div>
+            <div id="sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <!-- Track and set sidebar scroll position -->
+        <script>
+            var sidebarScrollbox = document.querySelector('#sidebar .sidebar-scrollbox');
+            sidebarScrollbox.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    sessionStorage.setItem('sidebar-scroll', sidebarScrollbox.scrollTop);
+                }
+            }, { passive: true });
+            var sidebarScrollTop = sessionStorage.getItem('sidebar-scroll');
+            sessionStorage.removeItem('sidebar-scroll');
+            if (sidebarScrollTop) {
+                // preserve sidebar scroll position when navigating via links within sidebar
+                sidebarScrollbox.scrollTop = sidebarScrollTop;
+            } else {
+                // scroll sidebar to current active section when navigating via "next/previous chapter" buttons
+                var activeSection = document.querySelector('#sidebar .active');
+                if (activeSection) {
+                    activeSection.scrollIntoView({ block: 'center' });
+                }
+            }
+        </script>
+
+        <div id="page-wrapper" class="page-wrapper">
+            <div class="page">
+                                <div id="menu-bar-hover-placeholder"></div>
+                <div id="menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="sidebar-toggle" class="icon-button" for="sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="sidebar">
+                            <i class="fa fa-bars"></i>
+                        </label>
+                        <button id="theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="theme-list">
+                            <i class="fa fa-paint-brush"></i>
+                        </button>
+                        <ul id="theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="ayu">Ayu</button></li>
+                        </ul>
+                        <button id="search-toggle" class="icon-button" type="button" title="Search. (Shortkey: s)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="S" aria-controls="searchbar">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">CTP-EOS Documentation</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <i id="print-button" class="fa fa-print"></i>
+                        </a>
+                        <a href="https://github.com/ctp-eos/ctp-eos.github.io" title="Git repository" aria-label="Git repository">
+                            <i id="git-repository-button" class="fa fa-github"></i>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="search-wrapper" class="hidden">
+                    <form id="searchbar-outer" class="searchbar-outer">
+                        <input type="search" id="searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="searchresults-outer" aria-describedby="searchresults-header">
+                    </form>
+                    <div id="searchresults-outer" class="searchresults-outer hidden">
+                        <div id="searchresults-header" class="searchresults-header"></div>
+                        <ul id="searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="content" class="content">
+                    <main>
+                        <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
+<p>CTP-EOS is the disclosure Linux distribution — the operating system gateway to the CTPVerse.</p>
+<p>This documentation is the books for CTP-EOS, written in plain language for the people who use the system. The books describe the system as designed and as built so far, and they grow as the system grows.</p>
+<h2 id="status--read-this-first"><a class="header" href="#status--read-this-first">Status — read this first</a></h2>
+<p>CTP-EOS is in development. That is what early looks like. There is no finished installer to download yet, and no finished ISO. The books describe the pathway as designed:</p>
+<ul>
+<li><strong>Phase 1 — the Nemyss installer scripts.</strong> CTP-EOS installed on top of your existing Linux, by one distro-detecting script, with Arch and Debian branches.</li>
+<li><strong>Phase 2 — the full live ISO.</strong> A complete CTP-EOS live system with the Calamares graphical installer.</li>
+</ul>
+<p>Both phases are being built. Nothing in these books is presented as finished, shipped, downloadable, or tested. When a phase lands, the books are updated to match it.</p>
+<h2 id="the-books"><a class="header" href="#the-books">The books</a></h2>
+<ul>
+<li><strong>The Migration Guide</strong> — the complete Windows 10 to CTP-EOS onboarding book, for someone coming from Windows 10 who does not want the Windows 11 update hassle at all.</li>
+<li><strong>The Owner's Manual</strong> — the full manual for living in CTP-EOS day to day. Coming.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="the-migration-book-windows-10-to-ctp-eos"><a class="header" href="#the-migration-book-windows-10-to-ctp-eos">The Migration Book: Windows 10 to CTP-EOS</a></h1>
+<p>This book is for you if you run Windows 10 and you are done with it. Maybe you do not want the Windows 11 update. Maybe your machine is one of the many perfectly good ones Windows 11 refuses. Maybe you are tired of being told what your own computer will do. This book takes you from Windows 10 to CTP-EOS, step by step, in plain language. No Linux experience is needed. No technical background is assumed.</p>
+<h2 id="status--read-this-first-1"><a class="header" href="#status--read-this-first-1">Status — read this first</a></h2>
+<p>CTP-EOS is in development. That is what early looks like. There is no finished installer to download yet, and no finished ISO. This book describes the migration pathway as designed, so you can understand the whole journey before the tools arrive:</p>
+<ul>
+<li><strong>Phase 1 — the Nemyss installer scripts.</strong> CTP-EOS installed on top of your existing Linux, by one distro-detecting script, with Arch and Debian branches.</li>
+<li><strong>Phase 2 — the full live ISO.</strong> A complete CTP-EOS live system with the Calamares graphical installer.</li>
+</ul>
+<p>Both phases are being built. Nothing in this book is presented as finished, shipped, downloadable, or tested. When a phase lands, this book is updated to match it.</p>
+<h2 id="chapters"><a class="header" href="#chapters">Chapters</a></h2>
+<ol>
+<li><a href="./migration/01-why-people-leave-windows.html">Why People Leave Windows</a></li>
+<li><a href="./migration/02-what-linux-is.html">What Linux Is</a></li>
+<li><a href="./migration/03-what-ctp-eos-is.html">What CTP-EOS Is</a></li>
+<li><a href="./migration/04-more-open-more-supported.html">More Open, More Widely Supported</a></li>
+<li><a href="./migration/05-the-migration-pathway.html">The Migration Pathway</a></li>
+<li><a href="./migration/06-your-first-week.html">Your First Week on CTP-EOS</a></li>
+<li><a href="./migration/07-faq.html">FAQ</a></li>
+</ol>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="1-why-people-leave-windows"><a class="header" href="#1-why-people-leave-windows">1. Why People Leave Windows</a></h1>
+<p>Most people do not leave Windows because they are angry at it. They leave because Windows leaves them.</p>
+<h2 id="windows-10-support-ended"><a class="header" href="#windows-10-support-ended">Windows 10 support ended</a></h2>
+<p>Microsoft ended support for Windows 10 on October 14, 2025. That means no more free security updates for most users. A computer that stops getting security updates does not stop working — it keeps working, and it gets riskier to use over time. Every month that passes, new problems are found and not fixed. That is the position millions of Windows 10 users are in now: a machine that works fine, on an operating system nobody is patching anymore.</p>
+<h2 id="windows-11-refuses-your-machine"><a class="header" href="#windows-11-refuses-your-machine">Windows 11 refuses your machine</a></h2>
+<p>The official way forward is Windows 11. But Windows 11 demands newer hardware: TPM 2.0, Secure Boot, and recent processors. A huge number of perfectly good Windows 10 machines — machines that are fast enough, with plenty of life left in them — fail the Windows 11 hardware check and are refused the upgrade. The machine is not broken. It is not too slow. It is simply not on Microsoft's approved list.</p>
+<p>On top of that, Windows 11 pushes you toward a Microsoft account to sign in with, and toward Microsoft's services at every turn. The computer feels less like yours and more like a terminal for someone else's store.</p>
+<h2 id="the-choice-you-are-actually-being-offered"><a class="header" href="#the-choice-you-are-actually-being-offered">The choice you are actually being offered</a></h2>
+<p>So the choice, as Microsoft frames it, is: buy a new machine, pay to keep an old one safe, or stay on an unsupported system and hope for the best. There is a fourth option, and it is the one this book is about: change the operating system. Keep the machine. Put Linux on it — CTP-EOS — and the machine that Windows 11 refused becomes a current, supported, working computer again.</p>
+<p>You do not need to know anything about Linux yet. That is what the next chapter is for.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="2-what-linux-is"><a class="header" href="#2-what-linux-is">2. What Linux Is</a></h1>
+<p>Linux is an operating system, the same kind of thing Windows is. It is the software that runs your computer: it starts the machine, shows you the desktop, opens your programs, and manages your files. If you can use Windows, you can use Linux. The shape is the same — a desktop, windows, a menu, files and folders. The names in a few places are different. The ideas are the same.</p>
+<h2 id="open-and-owned-by-no-one"><a class="header" href="#open-and-owned-by-no-one">Open, and owned by no one</a></h2>
+<p>The difference is who owns it. Windows is owned by one company, and that company decides what it does, what it demands, and when your machine stops being good enough. Linux is open. Its code is public. Anyone can read it, anyone can check what it does, and no single company owns it. That is why it cannot be taken away from you by a policy change, and why it does not retire your hardware on a schedule.</p>
+<h2 id="already-everywhere"><a class="header" href="#already-everywhere">Already everywhere</a></h2>
+<p>Linux is not exotic. It already runs most of the world's servers — the machines that serve the websites you visit. It runs most of the world's phones: Android is built on Linux. It runs the fastest supercomputers on earth. The Linux on a desktop computer is the same Linux, shaped for a person sitting at a desk instead of a machine in a rack.</p>
+<h2 id="distributions"><a class="header" href="#distributions">Distributions</a></h2>
+<p>Linux comes in flavors called distributions. A distribution is Linux plus a set of programs, a desktop, and a way of installing and updating it, put together by a team with a point of view. Ubuntu, Debian, Arch, Fedora, and Mageia are distributions. CTP-EOS is a distribution. Each one is a complete operating system on its own. Choosing one is a matter of which team and which point of view you trust, not a technical exam.</p>
+<h2 id="what-changes-and-what-does-not"><a class="header" href="#what-changes-and-what-does-not">What changes, and what does not</a></h2>
+<p>What does not change: your files are your files. Your photos, your documents, your music — they are ordinary files, and they move with you. Your browser is your browser. The internet works the same way.</p>
+<p>What changes: the names of a few things, where a few settings live, and the fact that the computer stops nagging you. There is no account you must sign into to use your own machine. Updates arrive when you ask for them, not when the computer decides. Nothing on the machine is trying to sell you something.</p>
+<p>That is the whole idea. The next chapter is about the particular distribution this book is for.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="3-what-ctp-eos-is"><a class="header" href="#3-what-ctp-eos-is">3. What CTP-EOS Is</a></h1>
+<p>CTP-EOS is the CTPVerse's Linux distribution. It is the operating system of the CTPVerse — the digital gateway to it. The idea is simple: disclosure should not be something you read about. It should be something you install, boot, and live in every day. CTP-EOS is that: a Linux you live in, carrying the CTP brand with you into everything you do on the computer.</p>
+<h2 id="built-on-linux"><a class="header" href="#built-on-linux">Built on Linux</a></h2>
+<p>CTP-EOS is built on Linux, and it is open. It is not a locked box and not a walled garden. Underneath the CTP experience is the same Linux that runs the world's servers and phones, with the same openness: the code is public, the system belongs to the person using it, and no one can retire your machine by policy.</p>
+<h2 id="the-three-parts"><a class="header" href="#the-three-parts">The three parts</a></h2>
+<p>CTP-EOS comes in three parts, and they arrive in order:</p>
+<ul>
+<li><strong>Part I — Themes and Wallpapers.</strong> The CTP look and feel: the CTP themes, the wallpapers, the visual identity of the CTPVerse, for your desktop.</li>
+<li><strong>Part II — Debian and Arch Linux.</strong> The system itself, on the two great Linux bases: Debian and Arch. The installer and the system are built to work on both.</li>
+<li><strong>Part III — C-Spiritual OS (CSOP).</strong> The deeper layer — the CTP energetic components, the part of the system that makes it CTP-EOS and not just another Linux.</li>
+</ul>
+<h2 id="status--read-this-first-2"><a class="header" href="#status--read-this-first-2">Status — read this first</a></h2>
+<p>CTP-EOS is in development. That is what early looks like. The system is being built in two phases:</p>
+<ul>
+<li><strong>Phase 1 — the Nemyss installer scripts.</strong> CTP-EOS installed on top of your existing Linux, by one distro-detecting script, with Arch and Debian branches. You already run Linux, you run the script, and CTP-EOS layers on top.</li>
+<li><strong>Phase 2 — the full live ISO.</strong> A complete CTP-EOS live system you can boot from a USB stick, try without installing, and install with the Calamares graphical installer.</li>
+</ul>
+<p>Neither phase is finished, shipped, downloadable, or tested yet. No Nemesis fork exists yet, and no install has been tested on a real machine. This book describes the migration pathway as designed — the journey as it is meant to work — so you can understand the whole thing before the tools arrive. When a phase lands, this book is updated to match it, and the release notes will say so.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="4-more-open-more-widely-supported"><a class="header" href="#4-more-open-more-widely-supported">4. More Open, More Widely Supported</a></h1>
+<p>Abandoning Microsoft is a big step, and it is fair to ask what you get for it. The short answer: an operating system that is more open than Windows, and more widely supported — supported by more hardware, more people, and more time.</p>
+<h2 id="open-all-the-way-down"><a class="header" href="#open-all-the-way-down">Open, all the way down</a></h2>
+<p>Windows is closed. You cannot see what it does, you cannot change what it does, and you use it on Microsoft's terms. CTP-EOS is open source. The code is public. Anyone can read it and check what it does. There is no telemetry by design — the system is not built to watch you and report back. There is no forced account. You do not sign into a company's service to use your own computer. And there is no forced hardware retirement: nobody can declare your machine obsolete by policy, because no one owns the system.</p>
+<h2 id="supported-by-more-hardware"><a class="header" href="#supported-by-more-hardware">Supported by more hardware</a></h2>
+<p>Windows 11 supports a list of approved machines. If your machine is not on the list, it is refused — however well it works. Linux does not work that way. It runs on the machine you already own, old or new. The Windows 10 machine that Windows 11 turned away is exactly the kind of machine CTP-EOS is designed for. One operating system supports a list; the other supports the hardware people actually have.</p>
+<h2 id="supported-by-more-people"><a class="header" href="#supported-by-more-people">Supported by more people</a></h2>
+<p>When something goes wrong on Windows, your support is one company, on its schedule, and it ends when that company says so — as Windows 10 users have just learned. When something goes wrong on Linux, your support is a community: the people who build it, the people who use it, the forums, the wikis, the documentation. CTP-EOS has its own community growing around it in the CTPVerse, and the Support page of this site is where help gathers as the community grows. A community does not end support on a date. It keeps going as long as people use the system.</p>
+<h2 id="supported-for-longer"><a class="header" href="#supported-for-longer">Supported for longer</a></h2>
+<p>A Windows version has a support window, and when it closes, you move or you go unpatched. A Linux distribution does not expire your machine. The system keeps getting updates, and the machine keeps working, for as long as the hardware itself holds up. That is the practical meaning of "more widely supported": more machines, more people, more years.</p>
+<h2 id="what-you-give-up-honestly"><a class="header" href="#what-you-give-up-honestly">What you give up, honestly</a></h2>
+<p>A few things are different, and this book does not hide them. Most programs written only for Windows do not run on Linux directly — the next chapter covers the Linux equivalents, which cover the ordinary work of a computer. Some hardware with Windows-only drivers needs checking before you switch. And the first week feels unfamiliar, because the names moved. The rest of this book is about exactly those three things: the path, the equivalents, and the first week.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="5-the-migration-pathway"><a class="header" href="#5-the-migration-pathway">5. The Migration Pathway</a></h1>
+<p>This is the whole journey, step by step. Read it all the way through before you do anything. Nothing here is hard. The hardest part is the second step, and it is just copying files.</p>
+<p>Remember the status: CTP-EOS is in development. The installer scripts and the live ISO are being built. The pathway below is the pathway as designed. When a phase lands, this chapter is updated to match it.</p>
+<h2 id="step-1--decide-full-switch-or-try-it-alongside-windows-first"><a class="header" href="#step-1--decide-full-switch-or-try-it-alongside-windows-first">Step 1 — Decide: full switch, or try it alongside Windows first</a></h2>
+<p>There are two ways to move. The first is a full switch: CTP-EOS replaces Windows on the machine. The second is to try it alongside Windows first: keep Windows, add CTP-EOS, and choose which one to start each time you turn the machine on. Trying it alongside is the calmer way to move, and it is the one this book recommends for a first migration. You can always remove Windows later, when you are sure.</p>
+<p>If you already run Linux, there is a third way: the Phase 1 installer layers CTP-EOS on top of the Linux you already have.</p>
+<h2 id="step-2--back-up-your-files"><a class="header" href="#step-2--back-up-your-files">Step 2 — Back up your files</a></h2>
+<p>Before anything changes on the machine, copy your files somewhere else. Your documents, your photos, your music, your browser bookmarks — all of it, onto an external drive or into a cloud account you trust. Then check the backup: open a few files from it and make sure they are really there. A backup you have not checked is a hope, not a backup. This step is the one that protects everything else. Do not skip it.</p>
+<h2 id="step-3--check-your-machine"><a class="header" href="#step-3--check-your-machine">Step 3 — Check your machine</a></h2>
+<p>You do not need to buy anything. The machine you have is the machine CTP-EOS is designed for — the ordinary Windows 10-era machine that Windows 11 refuses. What you do need to know is: how much free space is on the drive, so you know how much room there is for a second system if you are trying it alongside Windows; and what you rely on, so you can check it in step 8 — your printer, any unusual hardware, anything you cannot work without. Exact requirements come with the release. The design goal is simple: if it ran Windows 10, it runs CTP-EOS.</p>
+<h2 id="step-4--choose-your-path"><a class="header" href="#step-4--choose-your-path">Step 4 — Choose your path</a></h2>
+<p>There are two paths, one for each phase of the build:</p>
+<ul>
+<li><strong>Phase 1 — install on top of your existing Linux.</strong> You run the Nemyss installer script. It is one distro-detecting script, with Arch and Debian branches: it works out which Linux you are running and installs the CTP-EOS layer on top of it. This path is for people who already run Linux.</li>
+<li><strong>Phase 2 — the live ISO.</strong> You put the CTP-EOS live system on a USB stick, boot from it, try the whole system without installing anything, and when you are ready, install it from the desktop with the Calamares graphical installer. This is the path for someone coming straight from Windows 10.</li>
+</ul>
+<p>Both paths are in development. Neither is downloadable yet. When they land, the release notes will say so, and this chapter will carry the exact commands and screens.</p>
+<h2 id="step-5--first-boot"><a class="header" href="#step-5--first-boot">Step 5 — First boot</a></h2>
+<p>The first time CTP-EOS starts, you see the desktop: the CTP theme, the applications menu, the taskbar, the clock. It will look unfamiliar for about an hour, and then it will look normal. Everything is where a desktop computer keeps things: the menu opens your programs, the file manager opens your files, the browser opens the internet. If you have used any computer before, you already know how to use this one. The names moved. The ideas did not.</p>
+<h2 id="step-6--your-files"><a class="header" href="#step-6--your-files">Step 6 — Your files</a></h2>
+<p>Your files live in your home folder. That is the Linux equivalent of your user folder on Windows. Copy them in from the backup you made in step 2: documents into Documents, photos into Pictures, music into Music. They are the same files. A photo is a photo and a document is a document — the operating system does not change what is inside them. Open a few after copying, to make sure they came across.</p>
+<h2 id="step-7--your-apps-and-their-linux-equivalents"><a class="header" href="#step-7--your-apps-and-their-linux-equivalents">Step 7 — Your apps, and their Linux equivalents</a></h2>
+<p>You do not need your Windows programs. You need what they did. Linux has equivalents for all of it, and they are free:</p>
+<div class="table-wrapper"><table><thead><tr><th>On Windows</th><th>On CTP-EOS (Linux)</th></tr></thead><tbody>
+<tr><td>Edge / Chrome</td><td>Firefox or Chromium — the same web, the same sites</td></tr>
+<tr><td>Microsoft Office</td><td>LibreOffice — Writer for documents, Calc for spreadsheets, Impress for presentations; it reads and writes Office files</td></tr>
+<tr><td>Outlook / Mail</td><td>Thunderbird — email, calendars, contacts</td></tr>
+<tr><td>Photos</td><td>Shotwell or gThumb — your photos, organized</td></tr>
+<tr><td>Media Player</td><td>VLC — plays just about any audio or video file</td></tr>
+<tr><td>File Explorer</td><td>The file manager — your files and folders</td></tr>
+<tr><td>Notepad</td><td>The text editor — plain notes</td></tr>
+<tr><td>Windows Store</td><td>The software store — install programs with a click, no hunting for installers</td></tr>
+</tbody></table>
+</div>
+<p>Your browser is the biggest one: your bookmarks, your passwords, and your extensions come with you if you sign into the browser the way you did on Windows. The browser is the same program on Linux as it is on Windows.</p>
+<h2 id="step-8--printers-and-drivers"><a class="header" href="#step-8--printers-and-drivers">Step 8 — Printers and drivers</a></h2>
+<p>Most printers work on Linux without you doing anything: the system includes the printing service, and the printer is found when you plug it in or join the same Wi-Fi. If you rely on a particular printer, check it before you switch — look it up, or try it from the live system in Phase 2, where you can test the printer before installing anything. Drivers on Linux mostly come with the system. There are no driver discs to hunt for and no manufacturer websites to dig through. The unusual case is hardware that only ever had a Windows driver. If that is something you cannot work without, sort it out before the switch, not after.</p>
+<h2 id="step-9--getting-help"><a class="header" href="#step-9--getting-help">Step 9 — Getting help</a></h2>
+<p>If you get stuck, the Support page of this site is where help gathers: the FAQ, the community, and the bug reports. The community is growing, and the docs grow with it. Getting stuck is normal in the first week. It is not a sign you made the wrong move. It is a sign you are learning a new room in a house you already know.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="6-your-first-week-on-ctp-eos"><a class="header" href="#6-your-first-week-on-ctp-eos">6. Your First Week on CTP-EOS</a></h1>
+<p>The first week is the whole migration, really. The install is an afternoon. The first week is when the machine becomes yours.</p>
+<h2 id="updates--you-decide-when"><a class="header" href="#updates--you-decide-when">Updates — you decide when</a></h2>
+<p>On Windows, updates arrive when the computer decides, and the computer restarts when it decides. On CTP-EOS, updates arrive when you ask for them. There is a software updater, and it tells you what is available. You choose when to install. Nothing restarts underneath you. Check for updates once a week, or whenever you think of it. That is all the maintenance there is.</p>
+<h2 id="themes--make-it-yours"><a class="header" href="#themes--make-it-yours">Themes — make it yours</a></h2>
+<p>CTP-EOS is a themed system, and the themes are Part I of the build: the CTP themes and wallpapers that make the desktop look like the CTPVerse. Change the theme, change the wallpaper, move the taskbar — the desktop is yours to arrange. If a theme ever gets in your way, switch it back. Nothing about the look changes how the machine works.</p>
+<h2 id="where-things-live-compared-to-windows"><a class="header" href="#where-things-live-compared-to-windows">Where things live, compared to Windows</a></h2>
+<p>The shape is the same. The names moved:</p>
+<ul>
+<li><strong>Start menu</strong> → the applications menu, usually at the bottom left.</li>
+<li><strong>C: drive and your user folder</strong> → your home folder. Your files live there.</li>
+<li><strong>Control Panel / Settings</strong> → Settings, in the applications menu.</li>
+<li><strong>Task Manager</strong> → System Monitor, for the same job.</li>
+<li><strong>Desktop files</strong> → still on the desktop, where you put them.</li>
+<li><strong>The system tray and clock</strong> → the same corner, bottom right.</li>
+</ul>
+<p>When you cannot find something, open the applications menu and type the first letters of its name. The search finds it. That is the fastest way to learn the new layout: type what you want, and the system shows you where it lives.</p>
+<h2 id="the-first-few-days"><a class="header" href="#the-first-few-days">The first few days</a></h2>
+<p>The first day, everything is in a slightly different place, and you will look for things twice. The third day, your hands know where they go. By the end of the week, the machine feels like yours, and Windows feels like a place you used to live. That is normal. It is not a sign that Linux is hard. It is a sign that you learned a new room in a house you already know.</p>
+<h2 id="one-habit-to-build"><a class="header" href="#one-habit-to-build">One habit to build</a></h2>
+<p>Back up your files. Not because Linux loses them — because every computer can fail, and the backup is what makes a failure boring instead of a disaster. An external drive, once a week, or a cloud account that syncs your home folder. The habit matters more than the tool.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="7-faq"><a class="header" href="#7-faq">7. FAQ</a></h1>
+<h2 id="will-my-files-survive"><a class="header" href="#will-my-files-survive">Will my files survive?</a></h2>
+<p>Yes, if you back them up first and follow the steps in chapter 5. The migration does not touch your backup. Your files are ordinary files — documents, photos, music — and they move with you. The one way to lose them is to skip the backup. Do not skip the backup.</p>
+<h2 id="can-i-go-back-to-windows"><a class="header" href="#can-i-go-back-to-windows">Can I go back to Windows?</a></h2>
+<p>If you try CTP-EOS alongside Windows, yes — you choose which system to start each time you turn the machine on, and Windows is still there. If you replace Windows entirely, going back means reinstalling Windows from Microsoft's own installation media, and putting your files back from your backup. That is why the book recommends trying it alongside first, and why the backup matters either way.</p>
+<h2 id="will-my-windows-programs-run"><a class="header" href="#will-my-windows-programs-run">Will my Windows programs run?</a></h2>
+<p>Most programs written only for Windows do not run on Linux directly. The straightforward path is the Linux equivalent — chapter 5 has the table. LibreOffice does the work of Microsoft Office, Firefox does the work of Edge, Thunderbird does the work of Outlook. Some Windows programs can run through compatibility tools, but the equivalent is the reliable route, and it is free.</p>
+<h2 id="what-hardware-do-i-need"><a class="header" href="#what-hardware-do-i-need">What hardware do I need?</a></h2>
+<p>No invented numbers here. The design goal is simple: the ordinary Windows 10-era machine that Windows 11 refuses is the machine CTP-EOS is built for. Exact requirements come with the release, and they will be published here when the system is ready.</p>
+<h2 id="is-it-really-free"><a class="header" href="#is-it-really-free">Is it really free?</a></h2>
+<p>Yes. There is no license fee for CTP-EOS and no charge to install it. The project is funded by the community and its patrons, not by selling your data or by charging you for your own machine. If you want to support it, the Donate page of this site is where that goes.</p>
+<h2 id="what-if-i-get-stuck"><a class="header" href="#what-if-i-get-stuck">What if I get stuck?</a></h2>
+<p>The Support page of this site is where help gathers: the FAQ, the community, and the bug reports. The community is growing, and the docs grow with it. Getting stuck in the first week is normal. Ask. Someone else has been exactly where you are.</p>
+<div style="break-before: page; page-break-before: always;"></div><h1 id="owners-manual"><a class="header" href="#owners-manual">Owner's Manual</a></h1>
+<p>The CTP-EOS owner's manual is being prepared.</p>
+<p>It will cover day-to-day use of the system: updates, the desktop, and where to find help.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+<aside id="ctp-rightcol" class="col-right" aria-label="CTP-EOS site modules">
+<section class="module" id="ctp-music" aria-label="CTP Music">
+          <div class="module-title"><a href="https://ctp-music.github.io/" target="_blank" rel="noopener">CTP Music</a></div>
+          <div class="module-body">
+            <div class="mp-label">Now Playing</div>
+            <div class="mp-station-row">
+              <button type="button" class="mp-nav" id="mpPrev" aria-label="Previous station">&#8249;</button>
+              <div class="mp-channel-wrap">
+                <div class="mp-group" id="mpGroup">Chillout &amp; Lounge</div>
+                <div class="mp-channel" id="mpChannel">Abstrait</div>
+                <div class="mp-genre"><span id="mpGenreText">Chillout / Lounge</span> · <a id="mpGenreLink" href="https://laut.fm/abstrait" target="_blank" rel="noopener">laut.fm</a></div>
+              </div>
+              <button type="button" class="mp-nav" id="mpNext" aria-label="Next station">&#8250;</button>
+            </div>
+            <iframe id="mpWidget" class="mp-widget" title="CTP Music — laut.fm player" allow="autoplay"></iframe>
+            <div class="mp-fallback" id="mpFallback" hidden>
+              <div class="mp-fallback-name" id="mpFallbackName">Abstrait</div>
+              <div class="mp-fallback-text">Player unreachable — listen on laut.fm</div>
+              <a id="mpFallbackLink" href="https://laut.fm/abstrait" target="_blank" rel="noopener">Listen on laut.fm</a>
+            </div>
+            <div class="mp-status" id="mpStatus">Stream loaded — press play</div>
+            <div class="mp-source"><a id="mpSourceLink" href="https://laut.fm/abstrait" target="_blank" rel="noopener">stream.laut.fm/abstrait</a></div>
+            <p class="mp-note">Player is <a href="https://laut.fm/" target="_blank" rel="noopener">laut.fm</a>'s own — the stream plays inside their widget, not ours.</p>
+            <div class="cdom-head">C-DOMAIN FREQUENCIES</div>
+            <p class="cdom-body">Sounds of consciousness from around the internet. We&rsquo;re building our own streaming stations &mdash; artists are welcome to <a href="mailto:info@ctp-energy.com">get in touch</a> and submit their MP3s for the stream.</p>
+          </div>
+        </section>
+<section class="module status" id="system-status" aria-label="System status">
+          <div class="module-title">System Status</div>
+          <div class="module-body">
+            <table>
+              <tr><td class="k">Product</td><td class="v">CTP-EOS™ — CTP Energy Operating System™</td></tr>
+              <tr><td class="k">Also</td><td class="v">CTP Extraterrestrial Operating System™</td></tr>
+              <tr><td class="k">Base</td><td class="v">Debian &amp; Arch derived Linux</td></tr>
+              <tr><td class="k">Parts</td><td class="v">I Themes · II Distros · III CSOP</td></tr>
+              <tr><td class="k">Sequence</td><td class="v">CTP-EOS first — MVP of the CTP rollout</td></tr>
+              <tr><td class="k">Science</td><td class="v">Conscious Translational Physics · C-domain</td></tr>
+              <tr><td class="k">Source</td><td class="v"><a href="https://github.com/ctp-eos" target="_blank" rel="noopener">github.com/ctp-eos</a></td></tr>
+            </table>
+          </div>
+        </section>
+<section class="module promo" id="ecosystem" aria-label="CTPVerse Dashboard">
+          <div class="module-title">CTPVerse Dashboard</div>
+          <div class="module-body">
+            <p class="big">The front door to the CTPVerse</p>
+            <p>News, science, the full CTP-EOS Dev &amp; Rollout area and the pitch deck — and the full theme set this portal shares.</p>
+            <a class="btn" href="https://ctpverse.github.io/" target="_blank" rel="noopener">Open the Dashboard</a>
+          </div>
+        </section>
+<section class="module" id="support-ctp" aria-label="Support CTP on GoFundMe">
+          <div class="module-title">Support CTP — GoFundMe</div>
+          <p class="support-subtitle">The CTP crowdsourcing initiative for the startup.</p>
+          <a class="support-logo-link" href="https://gofund.me/4ea0e225c" target="_blank" rel="noopener" aria-label="Support CTP on GoFundMe — CTP Energy logo"><img class="support-logo" src="assets/corporate-logos/ctp-energy-logo.jpg" alt="CTP Energy logo — black disc with C at top, T bottom left, P bottom right, and ENERGY across the middle" width="640" height="640" /></a>
+          <div class="module-body support-body">
+            <p>Resofactor has built the CTPVerse, the CTP Phase I Archive and CTP-EOS with very little money, funding or resources behind him — carrying the work of Conscious Translational Physics forward largely on his own.</p>
+            <p>With patron support and angel investors stepping up now, CTP goes much further: the research, the facility and the craft development laid out across the CTPVerse can move from documentation into build.</p>
+            <p class="support-actions"><a class="btn btn-primary" href="https://gofund.me/4ea0e225c" target="_blank" rel="noopener">Support CTP on GoFundMe</a></p>
+          </div>
+        </section>
+</aside>
+
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr.min.js"></script>
+        <script src="mark.min.js"></script>
+        <script src="searcher.js"></script>
+
+        <script src="clipboard.min.js"></script>
+        <script src="highlight.js"></script>
+        <script src="book.js"></script>
+
+        <!-- Custom JS scripts -->
+        <script src="ctpverse-theme.js"></script>
+        <script src="ctp-music.js"></script>
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+    </div>
+    </body>
+</html>
