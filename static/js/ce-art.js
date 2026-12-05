@@ -72,20 +72,28 @@
   var artIdx=0, timer=null;
   var reduceMotion=false;
   try{ reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches; }catch(e){}
-  /* Mobile delivery: slides beyond the active one carry their image in
-     data-src so the browser fetches nothing for them on page load. Set the
-     real src just before a slide is shown. (CE images are 512px sources
-     with no -800 variant — a mobile variant would upscale them.) */
-  function loadSlide(slide){
-    if(!slide || slide.dataset.slideLoaded) return;
-    var img=slide.querySelector('img');
+  /* Mobile delivery: non-active slides carry no src (data-src only) so the
+     phone downloads just the visible artwork. Load a slide's file the moment
+     it is about to be shown. The <source> carries the -400 file in
+     data-srcset for the same reason; activate it BEFORE setting img.src so
+     the browser picks the mobile file on phones (max-width: 800px) instead
+     of starting the full-size download. */
+  function loadArt(sl){
+    var img=sl.querySelector('img');
     if(!img) return;
-    if(img.hasAttribute('data-src')){ img.setAttribute('src',img.getAttribute('data-src')); img.removeAttribute('data-src'); }
-    slide.dataset.slideLoaded='1';
+    var pic=sl.querySelector('picture');
+    if(pic){
+      var srcEl=pic.querySelector('source');
+      if(srcEl && srcEl.dataset.srcset && !srcEl.getAttribute('srcset')){
+        srcEl.setAttribute('srcset',srcEl.dataset.srcset);
+      }
+    }
+    if(img.getAttribute('src')) return;
+    if(img.dataset.src) img.src=img.dataset.src;
   }
   function showArt(idx,manual){
     artIdx=(idx+slides.length)%slides.length;
-    loadSlide(slides[artIdx]);
+    loadArt(slides[artIdx]);
     slides.forEach(function(s,i){
       var on=i===artIdx;
       s.classList.toggle('is-active',on);
