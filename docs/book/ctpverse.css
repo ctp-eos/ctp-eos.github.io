@@ -169,7 +169,13 @@ body {
    page (not sticky): the docs read as a normal page, and the header
    scrolls away instead of pinning to the top. */
 .ctp-site-chrome { position: static; z-index: 200; width: 100%; box-sizing: border-box; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.55; }
-#sidebar { top: var(--ctp-chrome-height, 0px); }
+/* The sidebar scrolls with the page — it is not fixed and not sticky.
+   It sits below the chrome at the top of the document and scrolls away
+   with everything else, so its lower links are reachable by scrolling
+   the page (no separate sidebar scroll, no frozen panel). The
+   scrollbox flows normally instead of scrolling on its own. */
+#sidebar { position: absolute !important; top: var(--ctp-chrome-height, 0px); bottom: auto !important; height: auto !important; }
+#sidebar .sidebar-scrollbox { position: static !important; overflow-y: visible !important; }
 .ctp-site-chrome .masthead { background: var(--outer); border-bottom: 2px solid var(--line); padding: 14px 18px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; width: 100%; box-sizing: border-box; }
 .ctp-site-chrome .masthead .logo-mark { width: 64px; height: 64px; flex: 0 0 64px; display: flex; align-items: center; justify-content: center; background: var(--mark-bg); color: var(--mark-text); border: 1px solid var(--border-soft); font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 25px; letter-spacing: 2px; }
 .ctp-site-chrome .masthead .wordmark { flex: 1 1 260px; min-width: 220px; }
