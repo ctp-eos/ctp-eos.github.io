@@ -165,11 +165,10 @@ body {
    the chrome follows all 65 site themes. The chrome is a direct
    child of <body>, before #body-container, so it spans the FULL
    viewport width above BOTH the sidebar and the content -- the
-   sidebar starts below it, not beside it. It is sticky at the top
-   (the sidebar top and the menu-bar sticky top sit at
-   --ctp-chrome-height, measured in JS, since the nav wraps on
-   narrow screens). */
-.ctp-site-chrome { position: sticky; top: 0; z-index: 200; width: 100%; box-sizing: border-box; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.55; }
+   sidebar starts below it, not beside it. The chrome scrolls with the
+   page (not sticky): the docs read as a normal page, and the header
+   scrolls away instead of pinning to the top. */
+.ctp-site-chrome { position: static; z-index: 200; width: 100%; box-sizing: border-box; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.55; }
 #sidebar { top: var(--ctp-chrome-height, 0px); }
 .ctp-site-chrome .masthead { background: var(--outer); border-bottom: 2px solid var(--line); padding: 14px 18px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; width: 100%; box-sizing: border-box; }
 .ctp-site-chrome .masthead .logo-mark { width: 64px; height: 64px; flex: 0 0 64px; display: flex; align-items: center; justify-content: center; background: var(--mark-bg); color: var(--mark-text); border: 1px solid var(--border-soft); font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 25px; letter-spacing: 2px; }
@@ -245,23 +244,17 @@ body {
 [data-theme="l-files-ctp-medium"] .ctp-site-chrome .masthead .wordmark .name{color:#F0F0F0}
 [data-theme="l-files-ctp-medium"] .ctp-site-chrome .masthead .wordmark .tag{color:#69A0C1}
 
-/* --- Menu-bar: always sticky just below the site chrome ---
-   The site chrome sits above the whole book (sidebar + content), so
-   the book menu-bar no longer starts at document y~0 -- and mdBook's
-   JS-driven menu pinning (book.js controllMenu) assumes it does: it
-   pins the bar at its natural document position, which now leaves a
-   gap at the top and the bar floating over content when scrolled.
-   Fix: make the bar plain CSS sticky, always at
-   top: --ctp-chrome-height (just below the sticky chrome), drop the
-   hover placeholder the smart-hide UX needed, and remove .page's
-   negative top margin (it only compensated for that placeholder).
-   The bar then sticks below the chrome for the rest of the chapter.
-   The JS class toggling and inline top are neutralised by the
-   !important rules. Selector #page-wrapper #menu-bar (2,0,0) beats
-   the stock #menu-bar.sticky / .js #menu-bar:hover rules (1,2,0);
-   the only higher stock selector needs the hidden placeholder hovered. */
+/* --- Menu-bar: scrolls with the page, not sticky ---
+   The menu-bar is not pinned: it scrolls away with the rest of the
+   page, like the site chrome above it. The bar then behaves as a
+   normal page header instead of sticking below the chrome for the
+   rest of the chapter. The JS class toggling and inline top are
+   neutralised by the !important rules. Selector #page-wrapper
+   #menu-bar (2,0,0) beats the stock #menu-bar.sticky / .js
+   #menu-bar:hover rules (1,2,0); the only higher stock selector
+   needs the hidden placeholder hovered. */
 #menu-bar-hover-placeholder { display: none !important; }
-#page-wrapper #menu-bar { position: sticky !important; top: var(--ctp-chrome-height, 0px) !important; border-block-end-color: var(--table-border-color) !important; }
+#page-wrapper #menu-bar { position: static !important; top: auto !important; border-block-end-color: var(--table-border-color) !important; }
 .page { margin-block-start: 0 !important; }
 
 /* --- Right column: the site's right sidebar modules beside the book ---
