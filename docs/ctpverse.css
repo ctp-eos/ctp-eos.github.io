@@ -9,7 +9,7 @@
    so the whole book follows whichever theme the site has saved -- all 65
    flow through this one mapping, no per-theme work. */
 
-@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=Orbitron:wght@700;800;900&family=Share+Tech+Mono&display=swap');
 
 /* --- mdBook variables mapped onto the site's theme variables ---
    mdBook's theme class is pinned to coal by ctpverse-theme.js; the VALUES
@@ -172,9 +172,9 @@ body {
 .ctp-site-chrome { position: sticky; top: 0; z-index: 200; width: 100%; box-sizing: border-box; font-family: "Segoe UI", system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif; font-size: 15px; line-height: 1.55; }
 #sidebar { top: var(--ctp-chrome-height, 0px); }
 .ctp-site-chrome .masthead { background: var(--outer); border-bottom: 2px solid var(--line); padding: 14px 18px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; width: 100%; box-sizing: border-box; }
-.ctp-site-chrome .masthead .logo-mark { width: 64px; height: 64px; flex: 0 0 64px; display: flex; align-items: center; justify-content: center; background: var(--mark-bg); color: var(--mark-text); border: 1px solid var(--border-soft); font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 25px; letter-spacing: 2px; }
+.ctp-site-chrome .masthead .logo-mark { width: 64px; height: 64px; flex: 0 0 64px; display: flex; align-items: center; justify-content: center; background: var(--mark-bg); color: var(--mark-text); border: 1px solid var(--border-soft); font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 25px; letter-spacing: 2px; }
 .ctp-site-chrome .masthead .wordmark { flex: 1 1 260px; min-width: 220px; }
-.ctp-site-chrome .masthead .wordmark .name { font-family: "Rajdhani", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 3px; color: var(--heading); line-height: 1.05; text-transform: uppercase; }
+.ctp-site-chrome .masthead .wordmark .name { font-family: "Orbitron", sans-serif; font-weight: 700; font-size: 30px; letter-spacing: 3px; color: var(--heading); line-height: 1.05; text-transform: uppercase; }
 .ctp-site-chrome .masthead .wordmark .tag { color: var(--muted); font-size: 13px; margin-top: 3px; max-width: 560px; }
 .ctp-site-chrome .theme-picker { display: flex; align-items: center; gap: 8px; }
 .ctp-site-chrome .theme-picker label { font-family: "Share Tech Mono", monospace; font-size: 12px; color: #cfd6de; text-transform: uppercase; letter-spacing: 1px; }
