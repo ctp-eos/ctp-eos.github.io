@@ -104,8 +104,9 @@
     font-size:10.5px; color:var(--muted); text-align:center; padding:4px 10px;
   }
   /* Pitch images fit their module: without this they render at full
-     natural size and blow out of the column. */
-  .report-body img{max-width:100%; height:auto; display:block}
+     natural size and blow out of the column. The standalone pitch page
+     renders inside .module-body, not .report-body, so the rule covers both. */
+  .report-body img, .module-body img{max-width:100%; height:auto; display:block}
   /* Investor pitch — full pitch module, same style as the Dashboard's Implications Report module */
   .report-module{border:2px solid var(--navy); outline:1px solid var(--blue)}
   .report-module .module-title{font-size:14px; padding:8px 10px; line-height:1.35}
