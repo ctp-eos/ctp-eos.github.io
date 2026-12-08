@@ -19,7 +19,7 @@ url: /editions/
 </div>
 </div>
 <div class="featured" style="margin-top:14px;">
-<picture><source media="(max-width: 800px)" srcset="/assets/branding/ctp-eos-logo-800.jpg"><img src="/assets/branding/ctp-eos-logo.jpg" srcset="/assets/branding/ctp-eos-logo-800.jpg 800w, /assets/branding/ctp-eos-logo.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="CTP-EOS logo artwork" width="1920" height="1080" /></picture>
+<picture><source media="(max-width: 800px)" srcset="/assets/branding/ctp-eos-logo-800.jpg"><img src="/assets/branding/ctp-eos-logo.jpg" srcset="/assets/branding/ctp-eos-logo-800.jpg 800w, /assets/branding/ctp-eos-logo.jpg 1920w" sizes="(max-width: 800px) 100vw, 1920px" alt="CTP-EOS logo artwork" width="1920" height="1080" loading="lazy" /></picture>
 <div class="f-text">
 <h3>Featured — The Desktop</h3>
 <p>A forward-thinking future consciousness based on the advanced consciousness sciences of C-domain. CTP-EOS is positioned as a creative operating environment as well as a daily driver — for producers, musicians, visual artists and digital creators, as well as developers and everyday users.</p>

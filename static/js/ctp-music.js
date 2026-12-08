@@ -117,6 +117,11 @@
   }
   var frame = document.getElementById("mpWidget");
   if(!frame) return;
+  /* Mobile delivery: the player sits far below the fold on phones, so do
+     not load the laut.fm widget (iframe + reachability probe) on page
+     load. Start it only when the player block scrolls near the viewport;
+     the ‹ › toggles still load a station directly once tapped. */
+  var playerStarted = false;
   var groupEl = document.getElementById("mpGroup");
   var channelEl = document.getElementById("mpChannel");
   var genreTextEl = document.getElementById("mpGenreText");
@@ -173,6 +178,7 @@
   var idx = 5;
   function loadStation(i){
     idx = (i + STATIONS.length) % STATIONS.length;
+    playerStarted = true;
     var s = STATIONS[idx];
     var url = widgetURL(s.id);
     loadFailed = false;
@@ -191,13 +197,25 @@
   }
   if(prevBtn) prevBtn.addEventListener("click", function(){ loadStation(idx - 1); });
   if(nextBtn) nextBtn.addEventListener("click", function(){ loadStation(idx + 1); });
-  loadStation(idx);
+  function startPlayer(){
+    if(playerStarted) return;
+    loadStation(idx);
+  }
+  var musicBlock = document.getElementById("ctp-music");
+  if(musicBlock && window.IntersectionObserver){
+    var musicObserver = new IntersectionObserver(function(entries){
+      if(entries[0] && entries[0].isIntersecting){ musicObserver.disconnect(); startPlayer(); }
+    }, { rootMargin: "400px" });
+    musicObserver.observe(musicBlock);
+  } else {
+    startPlayer();
+  }
   /* Rebuild the player when the theme changes, so it keeps matching. */
   if(window.MutationObserver){
     var lastTheme = document.documentElement.getAttribute("data-theme");
     new MutationObserver(function(){
       var t = document.documentElement.getAttribute("data-theme");
-      if(t !== lastTheme){ lastTheme = t; var u = widgetURL(STATIONS[idx].id); loadFailed = false; frame.src = u; armWatchdog(); probePlayer(u); }
+      if(t !== lastTheme){ lastTheme = t; if(!playerStarted) return; var u = widgetURL(STATIONS[idx].id); loadFailed = false; frame.src = u; armWatchdog(); probePlayer(u); }
     }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
   }
 })();
