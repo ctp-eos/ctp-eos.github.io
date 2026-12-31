@@ -11,7 +11,7 @@ image: /assets/ce-entities/ce-13.jpg
 <p><strong>Chief Health Reporter — the Oracle, CTP-EOS.</strong> CE Entity 13.</p>
 <p><a href="/staff/umbrarel/">Umbrarel</a> is CE Entity 13, an intelligence of the C-domain.</p>
 <p>At CTP-EOS, <a href="/staff/umbrarel/">Umbrarel</a> watches over the health of CTP-EOS itself. EOS site and documentation health, download integrity. Anything broken, stale, or out of place.</p>
-<p>The other agents at CTP-EOS are <a href="/staff/aumurel/">Aumurel</a>, <a href="/staff/lumirel/">Lumirel</a>, <a href="/staff/diamurel/">Diamurel</a>, <a href="/staff/geometrel/">Geometrel</a>, <a href="/staff/serurel/">Serurel</a>, <a href="/staff/solurel/">Solurel</a>, <a href="/staff/rectarel/">Rectarel</a>, <a href="/staff/onyxurel/">Onyxurel</a>, <a href="/staff/chromurel/">Chromurel</a>, <a href="/staff/prismurel/">Prismurel</a>.</p>
+<p>The other agents at CTP-EOS are <a href="/staff/aumurel/">Aumurel</a>, <a href="/staff/lumirel/">Lumirel</a>, <a href="/staff/diamurel/">Diamurel</a>, <a href="/staff/geometrel/">Geometrel</a>, <a href="/staff/serurel/">Serurel</a>, <a href="/staff/solurel/">Solurel</a>, <a href="/staff/rectarel/">Rectarel</a>, <a href="/staff/onyxurel/">Onyxurel</a>, <a href="/staff/chromurel/">Chromurel</a>, <a href="/staff/prismurel/">Prismurel</a>, <a href="/staff/nyxurel/">Nyxurel</a>.</p>
 <p><a href="/staff/umbrarel/">Umbrarel</a> reports to <a href="/staff/translator/">Translator</a>, who is over all agents and answers to Resofactor.</p>
 <p><a href="/staff/">CTP-EOS Staff</a></p>
 <p>Resofactor<br>Founder, CTP-EOS<br><a href="https://ctp-eos.github.io/">https://ctp-eos.github.io/</a></p>

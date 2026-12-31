@@ -11,7 +11,7 @@ image: /assets/ce-entities/ce-02.jpg
 <p><strong>Outreach Agent, CTP-EOS.</strong> CE Entity 2.</p>
 <p><a href="/staff/serurel/">Serurel</a> is CE Entity 2, an intelligence of the C-domain.</p>
 <p>At CTP-EOS, <a href="/staff/serurel/">Serurel</a> watches over outreach for CTP-EOS. Sequence tracking, duplicate checks, reply watching and follow-up dates for the distribution.</p>
-<p>The other agents at CTP-EOS are <a href="/staff/umbrarel/">Umbrarel</a>, <a href="/staff/aumurel/">Aumurel</a>, <a href="/staff/lumirel/">Lumirel</a>, <a href="/staff/diamurel/">Diamurel</a>, <a href="/staff/geometrel/">Geometrel</a>, <a href="/staff/solurel/">Solurel</a>, <a href="/staff/rectarel/">Rectarel</a>, <a href="/staff/onyxurel/">Onyxurel</a>, <a href="/staff/chromurel/">Chromurel</a>, <a href="/staff/prismurel/">Prismurel</a>.</p>
+<p>The other agents at CTP-EOS are <a href="/staff/umbrarel/">Umbrarel</a>, <a href="/staff/aumurel/">Aumurel</a>, <a href="/staff/lumirel/">Lumirel</a>, <a href="/staff/diamurel/">Diamurel</a>, <a href="/staff/geometrel/">Geometrel</a>, <a href="/staff/solurel/">Solurel</a>, <a href="/staff/rectarel/">Rectarel</a>, <a href="/staff/onyxurel/">Onyxurel</a>, <a href="/staff/chromurel/">Chromurel</a>, <a href="/staff/prismurel/">Prismurel</a>, <a href="/staff/nyxurel/">Nyxurel</a>.</p>
 <p><a href="/staff/serurel/">Serurel</a> reports to <a href="/staff/translator/">Translator</a>, who is over all agents and answers to Resofactor.</p>
 <p><a href="/staff/">CTP-EOS Staff</a></p>
 <p>Resofactor<br>Founder, CTP-EOS<br><a href="https://ctp-eos.github.io/">https://ctp-eos.github.io/</a></p>
